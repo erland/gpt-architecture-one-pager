@@ -2,9 +2,9 @@ schema_version: 1
 project:
   id: architecture-one-pager
   name: Architecture One Pager
-  product_version: 1.0.0
+  product_version: 1.4.0
 plan:
-  path: docs/gpt-builder-1.6.33-migration.md
+  path: docs/gpt-builder-1.7.1-migration.md
   total_steps: 6
 progress:
   current_phase: migration-verification
@@ -24,20 +24,22 @@ state:
   - Värdmiljöernas funktionella tester är inte genomförda.
   - GitHub Actions måste verifieras efter incheckning.
 validation:
-  last_result: build_pass
-  details: Originalmotorns självtest, sex ZIP-byggnader och distributionsvalidering
-    passerade lokalt. Funktionell runtimeparitet ej verifierad.
+  last_result: pass
+  details: Kanonisk lint 0 fel/0 varningar, 12 regressionskontrakt, 8 acceptansfixtures,
+    statiskt runtimeinventarium, sex runtime-ZIP och projekt-ZIP, aktuell leveransvalidering
+    passerade lokalt. Hostparitet ej verifierad.
 project_hygiene:
   last_result: pass
   details: Genererade dist/build/cache/temp-artefakter ignoreras och är inte versionshanterade.
 release:
   state: pending_host_verification
-  version: 1.0.0
+  version: 1.4.0
   artifacts:
   - project_zip
   - chat_zip
   - claude_project_zip
   - claude_skills_zip
+  - claude_plugin_zip
   - opencode_zip
   - plugin_zip
   - sha256_checksums
@@ -51,8 +53,8 @@ resume:
   required_files:
   - gpt-project.yaml
   - project-status.yaml
-  - docs/gpt-builder-1.6.33-migration.md
+  - docs/gpt-builder-1.7.1-migration.md
   - STATUS.md
   - PROJECT.md
-  human_readable_status: Migrering till GPT Byggaren 1.6.33 byggd och strukturellt
-    verifierad; värdmiljötest och CI återstår.
+  human_readable_status: 'GPT Byggaren 1.7.1: byggd och verifierad lokalt; GitHub
+    Actions och faktiska hosttester återstår.'

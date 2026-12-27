@@ -1,18 +1,12 @@
 # Architecture One Pager – status
 
-**Produktversion:** 1.0.0  
-**Byggmotor:** GPT Byggaren 1.6.33  
-**Status:** Lokalt byggd och validerad – värdmiljöverifiering återstår.
-
-## Migrationssteg
+Produktversion: 1.4.0. Byggmotor: GPT Byggaren 1.7.1.
 
 - [x] Inventering
-- [x] Projektmodell och runtime-mappning
+- [x] Projektmodell
 - [x] Originalmotorns självtest och installation
-- [x] Sex artefakter byggda (projekt + fem aktiva runtime-distributioner)
+- [x] Sex runtime-distributioner plus projekt-ZIP
 - [x] Dokumentation och migrationshygien
-- [ ] GitHub Actions och värdmiljötester, inklusive Plugin-import
+- [ ] Slutverifiering i GitHub Actions och faktiska värdmiljöer
 
-Det kanoniska åttastegsflödet är bevarat. Ingen funktionell runtimeparitet kan fastställas med statisk ZIP-validering ensam.
-
-Se `docs/gpt-builder-1.6.33-migration.md` för underlag och fortsatt arbete.
+Ingen funktionell runtimeparitet påstås. Se [migrationsplan](docs/gpt-builder-1.7.1-migration.md).
