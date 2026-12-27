@@ -16,3 +16,7 @@ Befintlig version 1.0.0 och tidigare migration till GPT Byggaren 1.5.0 bevaras, 
 ## Förvaltning
 
 Långsiktig versionshistorik i GitHub. Innan release krävs bygg- och distributionskontroll samt körning av faktiska one-pager-scenarier där värd-API:er och webbsökning är tillgängliga.
+
+## Migration till 1.7.1
+
+Se [migrationsplanen](gpt-builder-1.7.1-migration.md). Lokal byggverifiering passerade; nästa steg är CI och faktiska hosttester.

@@ -39,6 +39,10 @@ analysis:
       suitability: ready
       activate_by_default: true
       reason: Samma kanoniska one-pager-beteende projiceras till Claude Skills.
+    - runtime_id: claude_plugin
+      suitability: reduced
+      rationale: Canonical packaging available; host suitability requires review.
+      activate_by_default: true
 model_robustness:
   level: guided
   rationale: The assistant follows an explicit eight-step workflow with deterministic
@@ -172,8 +176,8 @@ runtime:
     enabled: true
     role: peer_distribution
     mode: claude_project
-    builder: scripts/build_peer_distributions.py
-    validator: scripts/validate_peer_distributions.py
+    builder: scripts/build_distributions.py
+    validator: scripts/validate_distributions.py
     project:
       instructions: project/instructions.md
       knowledge: project/knowledge
@@ -188,11 +192,11 @@ runtime:
     enabled: true
     role: peer_distribution
     mode: opencode_workspace
-    builder: scripts/build_peer_distributions.py
-    validator: scripts/validate_peer_distributions.py
+    builder: scripts/build_distributions.py
+    validator: scripts/validate_distributions.py
     instructions: AGENTS.md
     runtime_root: .opencode/architecture-one-pager
-    runtime_contract: .opencode/architecture-one-pager/runtime-contract.json
+    runtime_contract: .opencode/runtime-contract.json
     layout:
       instructions: AGENTS.md
       config: opencode.json
@@ -205,15 +209,6 @@ runtime:
     skills:
       enabled: true
       directory: .opencode/skills
-      definitions:
-      - id: gpt-project-workflow
-        name: gpt-project-workflow
-        description: Planera, återuppta och fortsätt ett GPT Byggaren-projekt utifrån
-          faktisk projektstatus.
-        references:
-        - docs/dynamic-planning.md
-        - docs/resume-flow.md
-        - docs/next-step-recommendation.md
     validation:
       require_agents_md: true
       require_runtime_contract: true
@@ -221,8 +216,8 @@ runtime:
     enabled: true
     role: peer_distribution
     mode: openai_plugin
-    builder: scripts/build_peer_distributions.py
-    validator: scripts/validate_peer_distributions.py
+    builder: scripts/build_distributions.py
+    validator: scripts/validate_distributions.py
     instructions: skills/architecture-one-pager/SKILL.md
     runtime_contract: runtime-contract.json
     layout:
@@ -237,6 +232,12 @@ runtime:
       require_manifest: true
       require_skill: true
       require_skill_frontmatter: true
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 ci:
   enabled: true
   workflow: .github/workflows/build-distributions.yml
@@ -246,7 +247,7 @@ release:
     workflow: .github/workflows/build-distributions.yml
     version_source: release_tag
 migration:
-  target: gpt-builder-1.6.33
+  target: gpt-builder-1.7.1
   type: existing-project-upgrade
   preserve_domain_behavior: true
   preserve_legacy_distribution_sources_until_replaced: true
@@ -265,6 +266,7 @@ runtime_parity:
   - claude_skills
   - opencode
   - openai_plugin
+  - claude_plugin
   compared_categories:
   - behavior
   - capability
@@ -281,6 +283,7 @@ build_system:
   - claude_skills
   - opencode
   - plugin
+  - claude_plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -312,6 +315,12 @@ build_system:
       builder: plugin
       artifact_type: plugin_zip
       filename_pattern: <project-id>-plugin-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
   output_root: dist
   working_root: build
   deterministic_zip: true
@@ -323,6 +332,8 @@ build_system:
   - .git/**
   - '**/__pycache__/**'
   - '**/.pytest_cache/**'
+  runtime_target_contract: 2
+  engine_version: 1.7.1
 skills:
   resource_policy: explicit
   contract_version: 1
@@ -334,13 +345,21 @@ skills:
     description: Skapa beslutsorienterade one-pagers för teknik, produkter, metoder
       och trender.
     source: canonical/skills/architecture-one-pager/behavior.md
-    references: []
+    references:
+    - examples/golden-example-method-sv.md
+    - examples/golden-example-technology-en.md
+    - examples/golden-example-trend-en.md
+    - knowledge/01-topic-classification-and-focus.md
+    - knowledge/02-assessment-reference.md
+    - knowledge/03-public-sector-and-enterprise-context.md
+    - knowledge/04-source-and-evidence-guidance.md
+    - knowledge/05-output-language-and-export-reference.md
     assets: []
     scripts: []
 structure:
-  canonical_root: src
+  canonical_root: canonical
   instructions:
-    path: gpt-configuration
+    path: canonical
     required: true
   conversation_starters:
     path: gpt-configuration
@@ -377,3 +396,7 @@ structure:
     path: dist
     generated: true
     create_when_needed: true
+build:
+  build_claude_plugin_zip: true
+engine:
+  enabled: false

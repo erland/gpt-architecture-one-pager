@@ -1,9 +1,10 @@
 {
   "schema_version": 1,
   "behavior": {
-    "canonical": "gpt-configuration/gpt-instructions.txt",
+    "canonical": "canonical/core.md",
     "guided": true,
-    "persistent_state_required": false
+    "persistent_state_required": false,
+    "skill": "canonical/skills/architecture-one-pager/behavior.md"
   },
   "capabilities": {
     "web": "recommended",

@@ -51,4 +51,4 @@ if errors:
     sys.exit(1)
 
 print("GPT BUILDER TEST CONTRACT: PASS")
-print("suites=3 runtime_cases=12 deterministic_blocking=2 live_runtime_manual=1")
+print("suites=5 runtime_cases=12 deterministic_blocking=3 live_runtime_manual=2")

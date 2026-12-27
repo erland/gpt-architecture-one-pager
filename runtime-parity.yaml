@@ -1,35 +1,46 @@
 schema_version: 1
 reference: gpt-project.yaml
 registered_runtimes:
-  - chatgpt_chat
-  - chatgpt_custom
-  - claude_project
-  - opencode
-  - openai_plugin
+- chatgpt_chat
+- claude_project
+- claude_skills
+- opencode
+- openai_plugin
+- claude_plugin
 compared_categories:
-  - behavior
-  - capability
-  - artifact
-  - workspace_state
-  - tool
+- behavior
+- capability
+- artifact
+- workspace_state
+- tool
 runtimes:
   chatgpt_chat:
     suitability: ready
     active: true
     contract: runtime-contracts/chatgpt-chat.json
-  chatgpt_custom:
-    suitability: ready
-    active: true
-    contract: runtime-contracts/chatgpt-custom.json
+    host_verification: not_tested
   claude_project:
     suitability: ready
     active: true
     contract: runtime-contracts/claude-project.json
+    host_verification: not_tested
   opencode:
     suitability: ready
     active: true
     contract: runtime-contracts/opencode.json
+    host_verification: not_tested
   openai_plugin:
     suitability: ready
     active: true
     contract: runtime-contracts/openai-plugin.json
+    host_verification: not_tested
+  claude_skills:
+    suitability: ready
+    active: true
+    contract: runtime-contracts/claude-skills.json
+    host_verification: not_tested
+  claude_plugin:
+    suitability: ready
+    active: true
+    contract: runtime-contracts/claude-plugin.json
+    host_verification: not_tested

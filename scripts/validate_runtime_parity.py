@@ -2,22 +2,25 @@
 from pathlib import Path
 import json, sys, yaml
 ROOT=Path(__file__).resolve().parents[1]
+cfg=yaml.safe_load((ROOT/"gpt-project.yaml").read_text())
+parity=yaml.safe_load((ROOT/"runtime-parity.yaml").read_text())
+expected={"chatgpt_chat","claude_project","claude_skills","claude_plugin","opencode","openai_plugin"}
 errors=[]
-cfg=yaml.safe_load((ROOT/"gpt-project.yaml").read_text(encoding="utf-8"))
-parity=yaml.safe_load((ROOT/"runtime-parity.yaml").read_text(encoding="utf-8"))
-expected={"chatgpt_chat","chatgpt_custom","claude_project","opencode","openai_plugin"}
-if set(parity.get("registered_runtimes",[]))!=expected: errors.append("all five runtimes must be registered")
-if set(parity.get("compared_categories",[]))!={"behavior","capability","artifact","workspace_state","tool"}: errors.append("parity categories differ")
+def check(ok, message):
+    if not ok: errors.append(message)
+check(set(parity["registered_runtimes"])==expected==set(cfg["runtime_parity"]["registered_runtimes"]), "runtime inventory mismatch")
+check(set(parity["compared_categories"])=={"behavior","capability","artifact","workspace_state","tool"}, "parity categories differ")
 candidates={x["runtime_id"]:x for x in cfg["analysis"]["runtime"]["candidates"]}
-for rid in {"chatgpt_chat","chatgpt_custom","claude_project","opencode","openai_plugin"}:
-    if candidates[rid].get("suitability")!="ready" or candidates[rid].get("activate_by_default") is not True: errors.append(rid+" not ready/active")
-contracts={"chatgpt_chat":"runtime-contracts/chatgpt-chat.json","chatgpt_custom":"runtime-contracts/chatgpt-custom.json","claude_project":"runtime-contracts/claude-project.json","opencode":"runtime-contracts/opencode.json","openai_plugin":"runtime-contracts/openai-plugin.json"}
-for rid,path in contracts.items():
-    d=json.loads((ROOT/path).read_text(encoding="utf-8"))
-    if d.get("runtime_id")!=rid: errors.append(rid+" runtime_id mismatch")
-    if d.get("behavior",{}).get("canonical")!="gpt-configuration/gpt-instructions.txt": errors.append(rid+" canonical drift")
-    if d.get("behavior",{}).get("persistent_state_required") is not False: errors.append(rid+" state drift")
-    if d.get("tools")!={}: errors.append(rid+" runtime tools must remain empty")
+check(not candidates["chatgpt_custom"]["activate_by_default"], "Custom GPT must remain inactive")
+for rid in sorted(expected):
+    check(candidates[rid]["activate_by_default"], rid+" not enabled")
+    entry=parity["runtimes"][rid]
+    check(entry["active"] and entry["host_verification"]=="not_tested", rid+" invalid status")
+    d=json.loads((ROOT/entry["contract"]).read_text())
+    check(d["runtime_id"]==rid, rid+" runtime_id mismatch")
+    check(d["behavior"]["canonical"]==cfg["instructions"]["core"], rid+" core drift")
+    check(d["behavior"]["skill"]==cfg["skills"]["definitions"][0]["source"], rid+" skill drift")
+    check(d["behavior"]["persistent_state_required"] is False and d["tools"]=={}, rid+" runtime state/tools drift")
 if errors:
-    print("RUNTIME PARITY: FAIL"); [print("-",e) for e in errors]; sys.exit(1)
-print("RUNTIME PARITY: PASS")
+    print("RUNTIME INVENTORY: FAIL"); print("\n".join(errors)); sys.exit(1)
+print("RUNTIME INVENTORY: PASS (static contracts; host parity not tested)")

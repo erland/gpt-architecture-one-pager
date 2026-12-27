@@ -6,34 +6,37 @@ suites:
     path: scripts/validate_distributions.py
     runner: scripts/validate_distributions.py
     commands:
-      - python3 scripts/build_distributions.py
-      - python3 scripts/validate_distributions.py
-    description: Verifierar canonical instruktion, runtimeprofiler, ZIP-integritet, manifests och semantisk parity för Chat/Custom.
-
+    - python3 scripts/build_distributions.py
+    - python3 scripts/validate_distributions.py
+    description: Strukturell validering av sex aktiva distributionsmål; verifierar
+      inte värdmiljöbeteende.
   runtime_behavior_contract:
     type: behavioral_contract
     blocking: true
     path: tests/runtime-regression-cases.json
     runner: scripts/validate_runtime_regressions.py
     commands:
-      - python3 scripts/validate_runtime_regressions.py
-    description: Tolv small-model-sensitive regressionfall som deterministiskt validerar att canonical instruktion fortfarande innehåller de regler fallen kräver.
-
+    - python3 scripts/validate_runtime_regressions.py
+    description: Tolv small-model-sensitive regressionfall som deterministiskt validerar
+      att canonical instruktion fortfarande innehåller de regler fallen kräver.
   live_model_runtime:
     type: manual_runtime
     blocking: false
     path: tests/runtime-regression-cases.json
-    description: Samma tolv prompts kan köras manuellt mot faktiska Luna/Sol eller andra peer-runtimes. Resultat dokumenteras separat och är inte samma sak som den deterministiska kontraktsvalideringen.
-
+    description: Samma tolv prompts kan köras manuellt mot faktiska Luna/Sol eller
+      andra peer-runtimes. Resultat dokumenteras separat och är inte samma sak som
+      den deterministiska kontraktsvalideringen.
   generated_output_fixtures:
     type: deterministic
     blocking: true
     path: tests/test_generated_one_pager.py
-    runner: python3 -m unittest discover -s tests -p 'test_generated_one_pager.py' -v
-    description: Testar acceptansvalideraren med godkända och felaktiga exempelutdata; anropar inte en språkmodell.
-
+    runner: python3 -m unittest discover -s tests -p 'test_generated_one_pager.py'
+      -v
+    description: Testar acceptansvalideraren med godkända och felaktiga exempelutdata;
+      anropar inte en språkmodell.
   generated_output_live_acceptance:
     type: manual_runtime
     blocking: false
     path: scripts/validate_generated_one_pager.py
-    description: Kör ett faktiskt genererat modellresultat genom textvalideraren och granska källornas faktainnehåll manuellt. Detta är inte en automatisk live-modellkörning.
+    description: Kör ett faktiskt genererat modellresultat genom textvalideraren och
+      granska källornas faktainnehåll manuellt. Detta är inte en automatisk live-modellkörning.
